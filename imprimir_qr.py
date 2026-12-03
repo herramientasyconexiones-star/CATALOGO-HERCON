@@ -22,7 +22,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 
 # ---------------- CONFIGURACION ----------------
 # ID de tu hoja: es el texto largo de la URL entre /d/ y /edit
-SHEET_ID = "PEGA_AQUI_EL_ID_DE_TU_HOJA"
+SHEET_ID = "18k_KZK9Tiy7RRZ7E_2j-AC5Fi-UQ5RXRPtj3KdcMgmU"
 GID = "2011298961"            # pestaña "Procesados" (viene en la URL como gid=)
 IMPRIMIR_DIRECTO = True       # False = solo genera los PDF, tú los imprimes
 PAUSA_SEGUNDOS = 4            # espera entre impresiones
