@@ -21,9 +21,8 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 # ---------------- CONFIGURACION ----------------
-# ID de tu hoja: es el texto largo de la URL entre /d/ y /edit
-SHEET_ID = "18k_KZK9Tiy7RRZ7E_2j-AC5Fi-UQ5RXRPtj3KdcMgmU"
-GID = "2011298961"            # pestaña "Procesados" (viene en la URL como gid=)
+# Enlace CSV publicado de TU hoja (Archivo > Compartir > Publicar en la Web > CSV)
+CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSbAFAdOYSKLKY1RGVGJogAak8V3tH18Mwj4EaciZpCxYCwtg5yR2WwrJOEbanCYVB3-OT09h_329gi/pub?gid=0&single=true&output=csv"
 IMPRIMIR_DIRECTO = True       # False = solo genera los PDF, tú los imprimes
 PAUSA_SEGUNDOS = 4            # espera entre impresiones
 CARPETA = "etiquetas_impresas"
@@ -31,17 +30,15 @@ CARPETA = "etiquetas_impresas"
 
 
 def leer_hoja():
-    """Descarga la pestaña como CSV. Si no es posible, pide un CSV local."""
-    url = f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={GID}"
+    """Lee el CSV publicado. Si falla, pide un CSV local."""
     try:
-        r = requests.get(url, timeout=30)
-        if r.status_code == 200 and "text/csv" in r.headers.get("Content-Type", ""):
+        r = requests.get(CSV_URL, timeout=30)
+        if r.status_code == 200 and "csv" in r.headers.get("Content-Type", ""):
             return list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig"))))
     except requests.RequestException:
         pass
-    print("No pude leer la hoja directamente (debe estar compartida como")
-    print("'Cualquier persona con el enlace' - Lector).")
-    ruta = input("Escribe la ruta de un CSV descargado de la pestaña Procesados: ").strip('" ')
+    print("No pude leer la hoja publicada. Revisa CSV_URL.")
+    ruta = input("O escribe la ruta de un CSV descargado: ").strip('" ')
     with open(ruta, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
@@ -59,7 +56,8 @@ def imprimir(ruta_pdf):
 
 def main():
     os.makedirs(CARPETA, exist_ok=True)
-    fecha = parsear_fecha(input("Fecha a imprimir (dd/mm/aaaa): "))
+    entrada = input("Fecha a imprimir (dd/mm/aaaa) [Enter = hoy]: ").strip()
+    fecha = parsear_fecha(entrada) if entrada else datetime.now().date()
 
     filas = []
     for fila in leer_hoja():
