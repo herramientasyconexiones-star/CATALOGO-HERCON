@@ -20,7 +20,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
-# ---------------- CONFIGURACION ----------------
+# ---------------- CONFIGURACION ---------------
 # Enlace CSV publicado de TU hoja (Archivo > Compartir > Publicar en la Web > CSV)
 CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSbAFAdOYSKLKY1RGVGJogAak8V3tH18Mwj4EaciZpCxYCwtg5yR2WwrJOEbanCYVB3-OT09h_329gi/pub?gid=0&single=true&output=csv"
 IMPRIMIR_DIRECTO = True       # False = solo genera los PDF, tú los imprimes
